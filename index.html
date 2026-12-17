@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Madrasa System - Landscape + Portrait + Signatures</title>
+<title>Madrasa System V5 - Design V2 + Batch + Fix</title>
 <style>
 *{box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
 body{background:#f3e8e0;margin:0;padding:16px}
@@ -13,17 +13,20 @@ label{font-size:13px;font-weight:700;display:block;margin-top:11px;color:#7f1d1d
 input,select,textarea{width:100%;padding:10px;border:1.5px solid #e7c9a5;border-radius:8px;margin-top:4px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 button{background:#7f1d1d;color:#fff;border:0;padding:12px 20px;border-radius:9px;cursor:pointer;font-weight:800;margin-top:14px}
-button.green{background:#166534}
+button.green{background:#166534} button.blue{background:#1d4ed8} button.gold{background:#a16207} button.grey{background:#57534e} button.red{background:#dc2626}
 table{width:100%;border-collapse:collapse;margin-top:12px;font-size:13px}
 th,td{border:1px solid #e7c9a5;padding:8px}
 th{background:#fef3c7}
-
-/* ===== PAPERS ===== */
+/* FORM TU NDIO RTL - X INAKUWA KUSHOTO */
+.form-rtl{direction:rtl;text-align:right}
+.form-rtl input{ direction:rtl; text-align:right }
+.form-rtl input.ltr, .form-rtl input.num{ direction:ltr; text-align:center }
+.form-rtl th:last-child, .form-rtl td:last-child{ text-align:left }
+/* ===== PAPERS - HII SIIIGUSI KABISA - KAMA V2 ===== */
 .paper{background:#fffdf5;position:relative;margin-bottom:26px;overflow:hidden;box-shadow:0 5px 20px rgba(0,0,0,.18)}
 .paper:before{content:"";position:absolute;inset:0;border:10px solid #7f1d1d;pointer-events:none}
 .paper:after{content:"";position:absolute;inset:14px;border:1.5px solid #c9a227;pointer-events:none}
 .inner{padding:26px 32px 22px;position:relative;z-index:1}
-/* Landscape papers - 1 & 3 */
 .paper.landscape .inner{padding:26px 38px 22px}
 .top-row{display:flex;justify-content:space-between;align-items:flex-start}
 .photo-box{width:105px;height:130px;border:2px solid #c9a227;background:#fff;text-align:center;font-size:10px;color:#7f1d1d;padding-top:45px;flex-shrink:0;overflow:hidden}
@@ -65,165 +68,219 @@ table.result td{text-align:center}
 .footer{display:flex;justify-content:space-between;font-size:11px;color:#78716c;margin-top:16px;border-top:1px dashed #d6d3d1;padding-top:8px}
 .footer .ar{direction:rtl}
 .badge{display:inline-block;background:#fef3c7;border:1px solid #c9a227;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:800;color:#7f1d1d}
+.badge.fail{background:#fee2e2;border-color:#dc2626;color:#991b1b}
+.badge.pass{background:#dcfce7;border-color:#166534;color:#166534}
+.student-card{background:#fffdf5;border:2px solid #c9a227;border-radius:12px;padding:12px;margin-bottom:12px}
+.xbtn{background:#dc2626!important;padding:6px 10px!important;margin:0!important}
 @media print{
 .no-print{display:none!important}
-body{background:#fff;padding:0}
-.paper{box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact;margin:0;break-after:page}
-/* Cheti 1 & 3 - Landscape */
-.paper.landscape{width:297mm;height:210mm}
-/* Cheti 2 - Portrait */
-.paper.portrait{width:210mm;height:297mm}
-@page{size:auto;margin:0}
+body{background:#fff;padding:0;margin:0}
+.wrap{max-width:none}
+.paper{box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact;margin:0;break-after:page;page-break-after:always}
+.paper.landscape{width:297mm;height:210mm;page:landscape}
+.paper.portrait{width:210mm;height:297mm;page:portrait}
+.paper:last-child{break-after:auto;page-break-after:auto}
+@page landscape{size:A4 landscape;margin:0}
+@page portrait{size:A4 portrait;margin:0}
+@page{size:A4;margin:0}
 }
 </style>
 </head>
 <body>
 <div class="wrap">
-<h1 class="no-print" style="text-align:center;color:#7f1d1d">🎓 MADRASA SYSTEM - FINAL V2</h1>
-<p class="no-print" style="text-align:center;font-size:13px">Cheti 1 & 3 = LANDSCAPE (Mlalo) | Cheti 2 = PORTRAIT (Wima) | Arabic + English ONLY</p>
+<h1 class="no-print" style="text-align:center;color:#7f1d1d">🎓 MADRASA SYSTEM V5 - FINAL</h1>
+<p class="no-print" style="text-align:center;font-size:13px">Design ya cheti ni ile ile ya V2 • Cheti cha Default kinatoka chenyewe • Marks sasa zinaingia</p>
 
-<div class="card no-print">
+<div class="card no-print form-rtl">
 <h3>1. Madrasa Yako</h3>
-<div class="row"><div><label>School Name (English)</label><input id="madrasa" placeholder="YOUR MADRASA NAME"></div>
-<div><label>School Name (Arabic)</label><input id="madrasaAr" placeholder="مدرسة ..." style="direction:rtl;text-align:right;font-size:18px"></div></div>
-<div class="row"><div><label>Location</label><input id="mji" value="Kigoma, Tanzania"></div>
-<div><label>Academic Year</label><input id="mwaka" value="2023 - 2026"></div></div>
-<div class="row"><div><label>Head of Institute</label><input id="mkuu" placeholder="Sheikh ..."></div>
-<div><label>Director of Academic Affairs</label><input id="mwalimu" placeholder="Ustadh ..."></div></div>
-<div class="row"><div><label>Certificate No.</label><input id="certNo" value="CERT-2026-001"></div>
-<div><label>Registration No.</label><input id="regNo" value="REG-2024-001"></div></div>
+<div class="row"><div><label>School Name (Arabic)</label><input id="madrasaAr" placeholder="مدرسة ..."></div><div><label>School Name (English)</label><input id="madrasa" class="ltr" placeholder="YOUR MADRASA NAME"></div></div>
+<div class="row"><div><label>Location</label><input id="mji" value="Kigoma, Tanzania"></div><div><label>Academic Year</label><input id="mwaka" class="ltr" value="2023 - 2026"></div></div>
+<div class="row"><div><label>Head of Institute</label><input id="mkuu" placeholder="Sheikh ..."></div><div><label>Director of Academic Affairs</label><input id="mwalimu" placeholder="Ustadh ..."></div></div>
 </div>
 
-<div class="card no-print">
-<h3>2. UPLOAD - Logo, Muhuri, Picha, Saini</h3>
-<label>📷 1) LOGO YAKO</label>
-<input type="file" id="logoInput" accept="image/*">
-<img id="logoPreview" style="width:90px;height:90px;object-fit:cover;border-radius:50%;border:2px solid #c9a227;display:none;margin-top:8px">
-
-<label>🔵 2) MUHURI WAKO</label>
-<input type="file" id="sealInput" accept="image/*">
-<img id="sealPreview" style="width:100px;height:100px;object-fit:cover;border-radius:50%;border:2px solid #2563eb;display:none;margin-top:8px">
-
-<label>👤 3) PICHA YA MWANAFUNZI</label>
-<input type="file" id="pichaInput" accept="image/*">
-<img id="preview" style="width:105px;height:125px;object-fit:cover;border:2px solid #c9a227;display:none;margin-top:8px">
-
-<hr style="margin:16px 0;border:1px dashed #e7c9a5">
-
-<label>✍️ 4) SAINI YA HEAD OF INSTITUTE - Pakia picha ya saini yake</label>
-<input type="file" id="sig1Input" accept="image/*">
-<img id="sig1Preview" style="max-height:60px;max-width:200px;object-fit:contain;border:1px dashed #999;display:none;margin-top:8px;background:#fff;padding:4px">
-
-<label>✍️ 5) SAINI YA DIRECTOR OF ACADEMIC AFFAIRS - Pakia picha ya saini yake</label>
-<input type="file" id="sig2Input" accept="image/*">
-<img id="sig2Preview" style="max-height:60px;max-width:200px;object-fit:contain;border:1px dashed #999;display:none;margin-top:8px;background:#fff;padding:4px">
-<p style="font-size:12px;color:#57534e">Saini zitaonekana juu ya mstari wa jina kwenye vyeti vyote 3.</p>
+<div class="card no-print form-rtl">
+<h3>2. ⚙️ Grade Ranges - Conduct AUTO</h3>
+<div class="row"><div><label>Excellent - ممتاز (kutoka)</label><input type="number" id="rExcellent" class="num" value="90"></div><div><label>Very Good - جيد جدا (kutoka)</label><input type="number" id="rVeryGood" class="num" value="75"></div></div>
+<div class="row"><div><label>Good - جيد (kutoka)</label><input type="number" id="rGood" class="num" value="60"></div><div><label>Pass - مقبول (kutoka) - Chini yake ni FAIL</label><input type="number" id="rPass" class="num" value="50"></div></div>
 </div>
 
-<div class="card no-print">
-<h3>3. Student</h3>
-<div class="row"><div><label>Student Name (English)</label><input id="jina" placeholder="Yusuf Ali Hassan"></div>
-<div><label>Student Name (Arabic)</label><input id="jinaAr" placeholder="يوسف علي حسن" style="direction:rtl;text-align:right;font-size:18px"></div></div>
-<div class="row"><div><label>Date of Birth</label><input type="date" id="dob"></div>
-<div><label>Place of Birth</label><input id="kuzaliwa" placeholder="Kigoma"></div></div>
+<div class="card no-print form-rtl">
+<h3>3. UPLOAD - Logo, Muhuri, Picha, Saini</h3>
+<label>📷 LOGO</label><input type="file" id="logoInput" accept="image/*"><img id="logoPreview" style="width:80px;height:80px;object-fit:cover;border-radius:50%;display:none;margin-top:6px">
+<label>🔵 MUHURI</label><input type="file" id="sealInput" accept="image/*"><img id="sealPreview" style="width:80px;height:80px;object-fit:cover;border-radius:50%;display:none;margin-top:6px">
+<label>👤 PICHA YA MWANAFUNZI</label><input type="file" id="pichaInput" accept="image/*"><img id="preview" style="width:100px;height:120px;object-fit:cover;display:none;margin-top:6px">
+<label>✍️ SAINI - HEAD</label><input type="file" id="sig1Input" accept="image/*">
+<label>✍️ SAINI - DIRECTOR</label><input type="file" id="sig2Input" accept="image/*">
 </div>
 
-<div class="card no-print">
-<h3>4. Subjects</h3>
-<table><thead><tr><th>Subject (EN)</th><th>Subject (AR)</th><th>Year 1</th><th>Year 2</th><th>Year 3</th><th></th></tr></thead><tbody id="masomo"></tbody></table>
-<button type="button" onclick="ongeza()">+ Add Subject</button>
-<label>Conduct</label><select id="maadili"><option>Excellent - ممتاز</option><option>Very Good - جيد جدا</option><option>Good - جيد</option><option>Satisfactory - مقبول</option></select>
+<div class="card no-print form-rtl">
+<h3>4. Wanafunzi - Ongeza Juma, Hamis, Sele...</h3>
+<div class="row"><div><label>Jina (Kiarabu)</label><input id="newNameAr" placeholder="جمعة علي"></div><div><label>Jina (English)</label><input id="newName" class="ltr" placeholder="Juma Ali"></div></div>
+<div class="row"><div><label>Date of Birth</label><input type="date" id="newDob" class="ltr"></div><div><label>Place of Birth</label><input id="newPlace" placeholder="Kigoma"></div></div>
+<div class="row"><div><label>Certificate No.</label><input id="newCert" class="ltr" placeholder="CERT-2026-001"></div><div><label>Registration No.</label><input id="newReg" class="ltr" placeholder="REG-2024-001"></div></div>
+<button type="button" class="green" onclick="addStudent()">➕ ONGEZA MWANAFUNZI</button>
+<div id="studentList" style="margin-top:14px"></div>
+<div id="liveInfo" style="background:#fef3c7;border:1px solid #c9a227;padding:10px;border-radius:8px;margin-top:10px;font-weight:700;font-size:13px">Chagua mwanafunzi hapo chini ili uandike alama zake. Average na Conduct zinajihesabu zenyewe.</div>
+</div>
+
+<div class="card no-print form-rtl">
+<h3>5. Masomo + Marks - Mwanafunzi aliyechaguliwa: <span id="activeName" style="color:#7f1d1d">Hakuna - Chagua kwanza</span></h3>
+<table><thead><tr><th>Subject (EN)</th><th>Subject (AR)</th><th>Year 1</th><th>Year 2</th><th>Year 3</th><th>X</th></tr></thead><tbody id="masomo"></tbody></table>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" onclick="ongeza()">+ Add Subject</button><button type="button" class="blue" onclick="saveMarks()">💾 HIFADHI ALAMA ZA HUYU MWANAFUNZI</button></div>
 <label>Comment (English)</label><textarea id="maoni" rows="2">This student was disciplined, respectful and hardworking throughout his studies.</textarea>
-<label>Comment (Arabic)</label><textarea id="maoniAr" rows="2" style="direction:rtl;text-align:right;font-size:16px">كان هذا الطالب منضبطا ومحترما ومجتهدا طوال فترة دراسته.</textarea>
-<button type="button" class="green" onclick="tengeneza()">✨ GENERATE ALL 3 CERTIFICATES</button>
+<label>Comment (Arabic)</label><textarea id="maoniAr" rows="2">كان هذا الطالب منضبطا ومحترما ومجتهدا طوال فترة دراسته.</textarea>
+<div id="failMsg" style="display:none;background:#fee2e2;border:2px solid #dc2626;color:#991b1b;padding:12px;border-radius:10px;font-weight:800;text-align:center;margin-top:12px">⛔ HAJAFAULU - Cheti hakiwezi kutolewa</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="green" onclick="generateAll()">✨ GENERATE VYETI VYA WOTE - PDF MOJA</button><button type="button" class="gold" onclick="window.print()">🖨️ PRINT</button><button type="button" class="grey" onclick="showDefault()">↺ RUDISHA CHETI CHA DEFAULT</button><button type="button" class="red" onclick="clearCerts()">🗑️ FUTA VYETI</button></div>
 </div>
 
-<div id="matokeo" style="display:none">
-
-<!-- 1. GRADUATION - LANDSCAPE -->
+<!-- ===== VYETI - VIMEANDIKWA KWENYE HTML MOJA KWA MOJA - KAMA V2 - VINATOKA HATA KAMA HUJAJAZA ===== -->
+<div id="matokeo">
 <div class="paper landscape"><div class="inner">
 <div style="text-align:center"><span class="badge">LANDSCAPE • MLALO • A4 - 297 x 210mm</span></div>
 <div class="top-row" style="margin-top:8px"><div class="photo-box" id="ph1">PHOTO<br>الصورة</div><div style="flex:1;text-align:center;padding:0 10px"><div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="tanzania"><div class="en">THE UNITED REPUBLIC OF TANZANIA</div><div class="ar">جمهورية تنزانيا المتحدة</div></div></div><div class="logo-box" id="logo1">YOUR<br>LOGO</div></div>
-<div class="school"><h1 id="cMadrasa"></h1><div class="ar" id="cMadrasaAr"></div><p id="cMji"></p></div>
+<div class="school"><h1 id="cMadrasa">YOUR MADRASA NAME</h1><div class="ar" id="cMadrasaAr">مدرسة النور</div><p id="cMji">Kigoma, Tanzania</p></div>
 <div class="gold-line"></div>
 <div class="title"><div class="ar">شهادة التخرج من المرحلة الثانوية</div><div class="en">Graduation Certificate • Secondary Stage (Thanawi)</div></div>
-<div class="cert-box"><div class="ar-text">تشهد إدارة المعهد بأن الطالب: <span class="field" id="aJina"></span> المولود في <span class="field" id="aKuzaliwa"></span> بتاريخ <span class="field" id="aDob"></span>م قد أتم بنجاح متطلبات المرحلة الثانوية خلال الأعوام الدراسية <span class="field" id="aMiaka"></span>م، وحصل على مجموع قدره <span class="field" id="aTotal"></span> من 5700 بنسبة <span class="field" id="aPerc"></span>% بتقدير عام: <span class="field" id="aGrade"></span>.</div>
-<div class="en-text"><i style="font-family:Georgia,serif;font-size:16px;color:#7f1d1d">This is to certify that</i><br><b id="eJina"></b> born in <b id="eKuzaliwa"></b> on <b id="eDob"></b>, has successfully completed the three-year Secondary Stage (Thanawi) during <b id="eMiaka"></b>, achieving <b id="eTotal"></b> out of 5700 (<b id="ePerc"></b>%), grade <b id="eGrade"></b>.</div></div>
-<div class="sign-row"><div class="sign"><div class="sig-img" id="sig1_1"></div><div class="line"><div class="ar">شيخ المعهد</div><span id="cMkuu"></span><br><small>HEAD OF INSTITUTE</small></div></div><div style="text-align:center"><div id="seal1" class="seal-placeholder">YOUR<br>SEAL<br>الختم</div><div style="font-size:11px;margin-top:4px">Reg No.<br><b id="cRegNo"></b></div></div><div class="sign"><div class="sig-img" id="sig2_1"></div><div class="line"><div class="ar">مدير الشؤون التعليمية</div><span id="cMwalimu"></span><br><small>DIRECTOR OF ACADEMIC AFFAIRS</small></div></div></div>
-<div class="footer"><span>Cert No.: <b id="cCertNo"></b></span><span class="ar">تاريخ الإصدار</span><span>Date: <b id="cDate"></b></span></div>
+<div class="cert-box"><div class="ar-text">تشهد إدارة المعهد بأن الطالب: <span class="field" id="aJina">........................</span> المولود في <span class="field" id="aKuzaliwa">........................</span> بتاريخ <span class="field" id="aDob">........................</span>م قد أتم بنجاح متطلبات المرحلة الثانوية خلال الأعوام الدراسية <span class="field" id="aMiaka">2023 - 2026</span>م، وحصل على مجموع قدره <span class="field" id="aTotal">........................</span> من 5700 بنسبة <span class="field" id="aPerc">........................</span>% بتقدير عام: <span class="field" id="aGrade">........................</span>.</div>
+<div class="en-text"><i style="font-family:Georgia,serif;font-size:16px;color:#7f1d1d">This is to certify that</i><br><b id="eJina">........................</b> born in <b id="eKuzaliwa">........................</b> on <b id="eDob">........................</b>, has successfully completed the three-year Secondary Stage (Thanawi) during <b id="eMiaka">2023 - 2026</b>, achieving <b id="eTotal">........................</b> out of 5700 (<b id="ePerc">........................</b>%), grade <b id="eGrade">........................</b>.</div></div>
+<div class="sign-row"><div class="sign"><div class="sig-img" id="sig1_1"></div><div class="line"><div class="ar">شيخ المعهد</div><span id="cMkuu"></span><br><small>HEAD OF INSTITUTE</small></div></div><div style="text-align:center"><div id="seal1" class="seal-placeholder">YOUR<br>SEAL<br>الختم</div><div style="font-size:11px;margin-top:4px">Reg No.<br><b id="cRegNo">REG-2024-001</b></div></div><div class="sign"><div class="sig-img" id="sig2_1"></div><div class="line"><div class="ar">مدير الشؤون التعليمية</div><span id="cMwalimu"></span><br><small>DIRECTOR OF ACADEMIC AFFAIRS</small></div></div></div>
+<div class="footer"><span>Cert No.: <b id="cCertNo">CERT-2026-001</b></span><span class="ar">تاريخ الإصدار</span><span>Date: <b id="cDate"></b></span></div>
 </div></div>
 
-<!-- 2. TRANSCRIPT - PORTRAIT -->
 <div class="paper portrait"><div class="inner">
 <div style="text-align:center"><span class="badge">PORTRAIT • WIMA • A4 - 210 x 297mm</span></div>
 <div class="top-row" style="margin-top:8px"><div class="photo-box" id="ph2">PHOTO</div><div style="flex:1;text-align:center;padding:0 10px"><div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="tanzania"><div class="en">THE UNITED REPUBLIC OF TANZANIA</div><div class="ar">جمهورية تنزانيا المتحدة</div></div></div><div class="logo-box" id="logo2">YOUR LOGO</div></div>
-<div class="school"><h1 class="tMad"></h1><div class="ar tMadAr"></div></div>
+<div class="school"><h1 class="tMad">YOUR MADRASA NAME</h1><div class="ar tMadAr">مدرسة النور</div></div>
 <div class="gold-line"></div>
 <div class="title"><div class="ar">كشف الدرجات</div><div class="en">Academic Transcript • Secondary Stage (Thanawi)</div></div>
-<div class="info-grid"><div><b>Student:</b> <span class="tJina"></span></div><div><b>Reg No.:</b> <span class="tReg"></span></div><div><b>DOB:</b> <span class="tDob"></span></div><div><b>Place:</b> <span class="tKuzaliwa"></span></div><div><b>Years:</b> <span class="tMiaka"></span></div><div><b>Cert No.:</b> <span class="tCert"></span></div></div>
+<div class="info-grid"><div><b>Student:</b> <span class="tJina">........................</span></div><div><b>Reg No.:</b> <span class="tReg">REG-2024-001</span></div><div><b>DOB:</b> <span class="tDob">........................</span></div><div><b>Place:</b> <span class="tKuzaliwa">........................</span></div><div><b>Years:</b> <span class="tMiaka">2023 - 2026</span></div><div><b>Cert No.:</b> <span class="tCert">CERT-2026-001</span></div></div>
 <table class="result"><thead><tr><th>No.</th><th>SUBJECT (EN)</th><th>SUBJECT (AR)</th><th>YEAR 1</th><th>YEAR 2</th><th>YEAR 3</th><th>TOTAL</th><th>GRADE</th></tr></thead><tbody id="tMasomo"></tbody></table>
-<div class="summary"><div class="sum"><b>GRAND TOTAL</b><span id="tTotal"></span> / 5700</div><div class="sum"><b>PERCENTAGE</b><span id="tPerc"></span></div><div class="sum"><b>OVERALL GRADE</b><span id="tGrade"></span></div></div>
+<div class="summary"><div class="sum"><b>GRAND TOTAL</b><span id="tTotal">........................ / 5700</span></div><div class="sum"><b>PERCENTAGE</b><span id="tPerc">........................</span></div><div class="sum"><b>OVERALL GRADE</b><span id="tGrade">........................</span></div></div>
 <div class="sign-row"><div class="sign"><div class="sig-img" id="sig1_2"></div><div class="line"><div class="ar">شيخ المعهد</div><span class="tMkuu"></span><br><small>HEAD OF INSTITUTE</small></div></div><div id="seal2" class="seal-placeholder">YOUR SEAL</div><div class="sign"><div class="sig-img" id="sig2_2"></div><div class="line"><div class="ar">مدير الشؤون التعليمية</div><span class="tMwalimu"></span><br><small>DIRECTOR OF ACADEMIC AFFAIRS</small></div></div></div>
 <div class="footer"><span>Date: <b class="tDate"></b></span><span class="ar">تاريخ الإصدار</span></div>
 </div></div>
 
-<!-- 3. GOOD CONDUCT - LANDSCAPE -->
 <div class="paper landscape"><div class="inner">
 <div style="text-align:center"><span class="badge">LANDSCAPE • MLALO • A4 - 297 x 210mm</span></div>
 <div class="top-row" style="margin-top:8px"><div class="photo-box" id="ph3">PHOTO</div><div style="flex:1;text-align:center;padding:0 10px"><div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="tanzania"><div class="en">THE UNITED REPUBLIC OF TANZANIA</div><div class="ar">جمهورية تنزانيا المتحدة</div></div></div><div class="logo-box" id="logo3">YOUR LOGO</div></div>
-<div class="school"><h1 class="tMad"></h1><div class="ar tMadAr"></div></div>
+<div class="school"><h1 class="tMad">YOUR MADRASA NAME</h1><div class="ar tMadAr">مدرسة النور</div></div>
 <div class="gold-line"></div>
 <div class="title"><div class="ar">شهادة حسن السلوك والأخلاق</div><div class="en">Certificate of Good Conduct & Morals</div></div>
-<div class="cert-box"><div class="ar-text">تشهد إدارة المعهد بأن الطالب: <span class="field" id="mJina"></span> كان حسن السلوك والأخلاق، منضبطا ومحترما طوال فترة دراسته.</div><div class="en-text">We certify that <b id="mJinaEn"></b> demonstrated excellent morals, discipline and respect.</div></div>
-<p style="font-size:15px;margin-top:14px"><b>Conduct:</b> <span id="cMaadili" style="color:#7f1d1d;font-weight:900"></span></p>
-<p><b>Comment:</b><br><span id="cMaoni"></span><br><span id="cMaoniAr" style="direction:rtl;display:block;text-align:right;font-size:16px;margin-top:6px"></span></p>
+<div class="cert-box"><div class="ar-text">تشهد إدارة المعهد بأن الطالب: <span class="field" id="mJina">........................</span> كان حسن السلوك والأخلاق، منضبطا ومحترما طوال فترة دراسته.</div><div class="en-text">We certify that <b id="mJinaEn">........................</b> demonstrated excellent morals, discipline and respect.</div></div>
+<p style="font-size:15px;margin-top:14px"><b>Conduct:</b> <span id="cMaadili" style="color:#7f1d1d;font-weight:900">........................</span></p>
+<p><b>Comment:</b><br><span id="cMaoni">This student was disciplined, respectful and hardworking throughout his studies.</span><br><span id="cMaoniAr" style="direction:rtl;display:block;text-align:right;font-size:16px;margin-top:6px">كان هذا الطالب منضبطا ومحترما ومجتهدا طوال فترة دراسته.</span></p>
 <div class="sign-row"><div class="sign"><div class="sig-img" id="sig1_3"></div><div class="line"><div class="ar">شيخ المعهد</div><span class="tMkuu"></span><br><small>HEAD OF INSTITUTE</small></div></div><div id="seal3" class="seal-placeholder">YOUR SEAL</div><div class="sign"><div class="sig-img" id="sig2_3"></div><div class="line"><div class="ar">مدير الشؤون التعليمية</div><span class="tMwalimu"></span><br><small>DIRECTOR OF ACADEMIC AFFAIRS</small></div></div></div>
-<div class="footer"><span>Cert No.: <b class="tCert"></b></span><span>Date: <b class="tDate"></b></span></div>
+<div class="footer"><span>Cert No.: <b class="tCert">CERT-2026-001</b></span><span>Date: <b class="tDate"></b></span></div>
 </div></div>
-
-<div class="no-print" style="text-align:center"><button onclick="window.print()">🖨️ PRINT ALL 3</button><br><span style="font-size:12px">Print: Cheti 1 & 3 chagua Landscape, Cheti 2 chagua Portrait kwenye Print Preview</span></div>
 </div>
+<div id="batchArea"></div>
+<div class="no-print" style="text-align:center"><button onclick="window.print()">🖨️ PRINT</button><br><span style="font-size:12px">Kwenye Print: Chagua Paper size: <b>A4</b> (sio Letter) • Margins: None • Background graphics: ON</span></div>
 </div>
 
 <script>
 let pic="", logoData="", sealData="", sig1Data="", sig2Data="";
 function readFile(input, cb){const f=input.files[0]; if(!f) return; const r=new FileReader(); r.onload=e=>cb(e.target.result); r.readAsDataURL(f);}
-document.getElementById('logoInput').addEventListener('change',e=>readFile(e.target,f=>{logoData=f; const im=document.getElementById('logoPreview'); im.src=f; im.style.display='block';}));
-document.getElementById('sealInput').addEventListener('change',e=>readFile(e.target,f=>{sealData=f; const im=document.getElementById('sealPreview'); im.src=f; im.style.display='block';}));
-document.getElementById('pichaInput').addEventListener('change',e=>readFile(e.target,f=>{pic=f; const im=document.getElementById('preview'); im.src=f; im.style.display='block';}));
-document.getElementById('sig1Input').addEventListener('change',e=>readFile(e.target,f=>{sig1Data=f; const im=document.getElementById('sig1Preview'); im.src=f; im.style.display='block';}));
-document.getElementById('sig2Input').addEventListener('change',e=>readFile(e.target,f=>{sig2Data=f; const im=document.getElementById('sig2Preview'); im.src=f; im.style.display='block';}));
-function ongeza(en='',ar='',y1='',y2='',y3=''){const tr=document.createElement('tr'); tr.innerHTML=`<td><input class="en" value="${en}"></td><td><input class="ar" value="${ar}" style="direction:rtl"></td><td><input type="number" class="y1" min="0" max="100" value="${y1}"></td><td><input type="number" class="y2" min="0" max="100" value="${y2}"></td><td><input type="number" class="y3" min="0" max="100" value="${y3}"></td><td><button type="button" style="background:#dc2626;padding:6px 9px" onclick="this.closest('tr').remove()">X</button></td>`; document.getElementById('masomo').appendChild(tr);}
-ongeza("Holy Qur'an and Memorization (Tahfiz)","القرآن الكريم والتحفيظ"); ongeza("Prophetic Hadith","الحديث النبوي"); ongeza("Islamic Creed (Aqeedah)","العقيدة الإسلامية"); ongeza("Prophetic Biography (Seerah)","السيرة النبوية"); ongeza("Islamic Jurisprudence (Fiqh)","الفقه الإسلامي"); ongeza("Arabic Grammar (Nahw)","النحو"); ongeza("Arabic Morphology (Sarf)","الصرف"); ongeza("Education and Moral Upbringing (Tarbiyah)","التربية"); ongeza("Islamic History","التاريخ الإسلامي"); ongeza("Law of Inheritance (Ilm al-Fara'id)","علم الفرائض"); ongeza("Reading and Texts (Mutala'a wa Nusus)","المطالعة والنصوص"); ongeza("Prosody (Ilm al-'Arud)","علم العروض"); ongeza("Logic (Ilm al-Mantiq)","علم المنطق");
-function g(a){a=Number(a); if(a>=80)return 'A - Mumtaz'; if(a>=70)return 'B - Jeyyid Jiddan'; if(a>=60)return 'C - Jeyyid'; if(a>=50)return 'D'; if(a>=40)return 'E'; return 'F';}
-function tengeneza(){
-const mad=document.getElementById('madrasa').value, madAr=document.getElementById('madrasaAr').value, mji=document.getElementById('mji').value, mw=document.getElementById('mwaka').value;
-const jina=document.getElementById('jina').value, jinaAr=document.getElementById('jinaAr').value||jina, dob=document.getElementById('dob').value, kuz=document.getElementById('kuzaliwa').value, mkuu=document.getElementById('mkuu').value, mwal=document.getElementById('mwalimu').value;
-const cert=document.getElementById('certNo').value, reg=document.getElementById('regNo').value;
-const today=new Date().toLocaleDateString('en-GB');
-document.getElementById('cMadrasa').textContent=mad; document.getElementById('cMadrasaAr').textContent=madAr; document.getElementById('cMji').textContent=mji;
-document.getElementById('aJina').textContent=jinaAr; document.getElementById('aKuzaliwa').textContent=kuz; document.getElementById('aDob').textContent=dob; document.getElementById('aMiaka').textContent=mw;
-document.getElementById('eJina').textContent=jina; document.getElementById('eKuzaliwa').textContent=kuz; document.getElementById('eDob').textContent=dob; document.getElementById('eMiaka').textContent=mw;
-document.getElementById('cMkuu').textContent=mkuu; document.getElementById('cMwalimu').textContent=mwal; document.getElementById('cRegNo').textContent=reg; document.getElementById('cCertNo').textContent=cert; document.getElementById('cDate').textContent=today;
-document.querySelectorAll('.tMad').forEach(e=>e.textContent=mad); document.querySelectorAll('.tMadAr').forEach(e=>e.textContent=madAr);
-document.querySelectorAll('.tJina').forEach(e=>e.textContent=jina); document.querySelectorAll('.tReg').forEach(e=>e.textContent=reg); document.querySelectorAll('.tDob').forEach(e=>e.textContent=dob); document.querySelectorAll('.tKuzaliwa').forEach(e=>e.textContent=kuz); document.querySelectorAll('.tMiaka').forEach(e=>e.textContent=mw); document.querySelectorAll('.tCert').forEach(e=>e.textContent=cert); document.querySelectorAll('.tMkuu').forEach(e=>e.textContent=mkuu); document.querySelectorAll('.tMwalimu').forEach(e=>e.textContent=mwal); document.querySelectorAll('.tDate').forEach(e=>e.textContent=today);
-document.getElementById('mJina').textContent=jinaAr; document.getElementById('mJinaEn').textContent=jina;
-['logo1','logo2','logo3'].forEach(id=>{const box=document.getElementById(id); if(logoData){box.innerHTML=`<img src="${logoData}">`;}});
-['seal1','seal2','seal3'].forEach(id=>{const box=document.getElementById(id); if(sealData){box.className='seal-box'; box.innerHTML=`<img src="${sealData}" style="opacity:0.85;mix-blend-mode:multiply">`;}});
-['ph1','ph2','ph3'].forEach(id=>{const box=document.getElementById(id); if(pic){box.innerHTML=`<img src="${pic}" style="width:100%;height:100%;object-fit:cover;display:block">`;}});
-// SAINI - zinaingia vyote 3
-['sig1_1','sig1_2','sig1_3'].forEach(id=>{const box=document.getElementById(id); if(sig1Data){box.innerHTML=`<img src="${sig1Data}">`;}});
-['sig2_1','sig2_2','sig2_3'].forEach(id=>{const box=document.getElementById(id); if(sig2Data){box.innerHTML=`<img src="${sig2Data}">`;}});
-let html='', tot=0, max=0;
-document.querySelectorAll('#masomo tr').forEach((r,i)=>{const en=r.querySelector('.en').value.trim(); const ar=r.querySelector('.ar').value.trim(); const y1=Number(r.querySelector('.y1').value||0), y2=Number(r.querySelector('.y2').value||0), y3=Number(r.querySelector('.y3').value||0); if(!en) return; const t=y1+y2+y3; tot+=t; max+=300; html+=`<tr><td>${i+1}</td><td>${en}</td><td style="direction:rtl">${ar}</td><td>${y1||''}</td><td>${y2||''}</td><td>${y3||''}</td><td><b>${t}</b></td><td>${g(t/3)}</td></tr>`;});
-document.getElementById('tMasomo').innerHTML=html;
-const perc=max?(tot/max*100).toFixed(2):'0.00';
-document.getElementById('aTotal').textContent=tot; document.getElementById('aPerc').textContent=perc; document.getElementById('aGrade').textContent=g(tot/39||0);
-document.getElementById('eTotal').textContent=tot; document.getElementById('ePerc').textContent=perc; document.getElementById('eGrade').textContent=g(tot/39||0);
-document.getElementById('tTotal').textContent=tot; document.getElementById('tPerc').textContent=perc+'%'; document.getElementById('tGrade').textContent=g(tot/39||0);
-document.getElementById('cMaadili').textContent=document.getElementById('maadili').value; document.getElementById('cMaoni').textContent=document.getElementById('maoni').value; document.getElementById('cMaoniAr').textContent=document.getElementById('maoniAr').value;
-document.getElementById('matokeo').style.display='block'; document.getElementById('matokeo').scrollIntoView({behavior:'smooth'});
+document.getElementById('logoInput').addEventListener('change',e=>readFile(e.target,f=>{logoData=f; document.getElementById('logoPreview').src=f; document.getElementById('logoPreview').style.display='block'; updateMedia();}));
+document.getElementById('sealInput').addEventListener('change',e=>readFile(e.target,f=>{sealData=f; document.getElementById('sealPreview').src=f; document.getElementById('sealPreview').style.display='block'; updateMedia();}));
+document.getElementById('pichaInput').addEventListener('change',e=>readFile(e.target,f=>{pic=f; document.getElementById('preview').src=f; document.getElementById('preview').style.display='block'; updateMedia();}));
+document.getElementById('sig1Input').addEventListener('change',e=>readFile(e.target,f=>{sig1Data=f; updateMedia();}));
+document.getElementById('sig2Input').addEventListener('change',e=>readFile(e.target,f=>{sig2Data=f; updateMedia();}));
+function updateMedia(){
+ ['logo1','logo2','logo3'].forEach(id=>{const b=document.getElementById(id); if(logoData&&b) b.innerHTML=`<img src="${logoData}">`;});
+ ['seal1','seal2','seal3'].forEach(id=>{const b=document.getElementById(id); if(sealData&&b){b.className='seal-box'; b.innerHTML=`<img src="${sealData}" style="opacity:0.85">`;}});
+ ['ph1','ph2','ph3'].forEach(id=>{const b=document.getElementById(id); if(pic&&b) b.innerHTML=`<img src="${pic}" style="width:100%;height:100%;object-fit:cover">`;});
+ ['sig1_1','sig1_2','sig1_3'].forEach(id=>{const b=document.getElementById(id); if(sig1Data&&b) b.innerHTML=`<img src="${sig1Data}">`;});
+ ['sig2_1','sig2_2','sig2_3'].forEach(id=>{const b=document.getElementById(id); if(sig2Data&&b) b.innerHTML=`<img src="${sig2Data}">`;});
+ document.querySelectorAll('#batchArea .logo-box').forEach(b=>{if(logoData) b.innerHTML=`<img src="${logoData}">`;});
 }
+function getRanges(){return {ex:+document.getElementById('rExcellent').value||90, vg:+document.getElementById('rVeryGood').value||75, gd:+document.getElementById('rGood').value||60, ps:+document.getElementById('rPass').value||50};}
+function conductFrom(p){const r=getRanges(); if(p>=r.ex)return 'Excellent - ممتاز'; if(p>=r.vg)return 'Very Good - جيد جدا'; if(p>=r.gd)return 'Good - جيد'; if(p>=r.ps)return 'Pass / Satisfactory - مقبول'; return 'Fail - راسب';}
+function g(a){const r=getRanges(); if(a>=r.ex)return 'A - Mumtaz'; if(a>=r.vg)return 'B - Jeyyid Jiddan'; if(a>=r.gd)return 'C - Jeyyid'; if(a>=r.ps)return 'D - Maqbul'; return 'F - Rasib';}
+let students=[]; let activeIdx=-1;
+function addStudent(){
+ const name=document.getElementById('newName').value.trim(), nameAr=document.getElementById('newNameAr').value.trim()||name;
+ if(!name){alert('Andika jina kwanza');return;}
+ students.push({name,nameAr,dob:document.getElementById('newDob').value,place:document.getElementById('newPlace').value,cert:document.getElementById('newCert').value||'CERT-2026-001',reg:document.getElementById('newReg').value||'REG-2024-001',comment:document.getElementById('maoni').value,commentAr:document.getElementById('maoniAr').value,marks:[]});
+ // copy current template marks
+ const rows=[...document.querySelectorAll('#masomo tr')];
+ students[students.length-1].marks=rows.map(r=>({en:r.querySelector('.en').value,ar:r.querySelector('.ar').value,y1:r.querySelector('.y1').value||0,y2:r.querySelector('.y2').value||0,y3:r.querySelector('.y3').value||0}));
+ activeIdx=students.length-1; renderStudentList(); loadActive();
+ document.getElementById('newName').value=''; document.getElementById('newNameAr').value='';
+}
+function renderStudentList(){
+ const w=document.getElementById('studentList');
+ if(!students.length){w.innerHTML='<p style="color:#78716c">Hakuna mwanafunzi bado.</p>';return;}
+ w.innerHTML=students.map((s,i)=>{
+   let tot=0,max=0; s.marks.forEach(m=>{tot+=(+m.y1||0)+(+m.y2||0)+(+m.y3||0); max+=300;});
+   const perc=max?(tot/max*100):0; const c=conductFrom(perc); const fail=perc<getRanges().ps;
+   return `<div class="student-card"><b>${i+1}. ${s.nameAr} / ${s.name}</b> <span class="badge ${fail?'fail':'pass'}">${fail?'⛔ FAIL '+perc.toFixed(1)+'%':'✅ '+c+' - '+perc.toFixed(1)+'%'}</span> <span class="badge">Total ${tot}/${max}</span><br><button type="button" onclick="selectStudent(${i})">✏️ Andika Alama Zake</button> <button type="button" class="xbtn" style="padding:8px 12px" onclick="students.splice(${i},1);activeIdx=-1;renderStudentList();document.getElementById('activeName').textContent='Hakuna'">🗑️ Futa</button></div>`;
+ }).join('');
+}
+function selectStudent(i){activeIdx=i; loadActive(); renderStudentList();}
+function loadActive(){
+ if(activeIdx<0) return;
+ const s=students[activeIdx]; document.getElementById('activeName').textContent=s.name+' / '+s.nameAr;
+ document.getElementById('masomo').innerHTML='';
+ s.marks.forEach(m=>ongeza(m.en,m.ar,m.y1,m.y2,m.y3));
+ document.getElementById('maoni').value=s.comment; document.getElementById('maoniAr').value=s.commentAr;
+ updateLive();
+}
+function ongeza(en='',ar='',y1='',y2='',y3=''){
+ const tr=document.createElement('tr');
+ // MUHIMU: HAKUNA oninput - ili marks ziingie vizuri. Tunahifadhi kwa Save tu.
+ tr.innerHTML=`<td><input class="en" value="${en}"></td><td><input class="ar" value="${ar}"></td><td><input type="number" class="y1" min="0" max="100" value="${y1}"></td><td><input type="number" class="y2" min="0" max="100" value="${y2}"></td><td><input type="number" class="y3" min="0" max="100" value="${y3}"></td><td><button type="button" class="xbtn" onclick="this.closest('tr').remove()">X</button></td>`;
+ document.getElementById('masomo').appendChild(tr);
+}
+function saveMarks(){
+ if(activeIdx<0){alert('Chagua mwanafunzi kwanza - bonyeza Andika Alama Zake');return;}
+ const rows=[...document.querySelectorAll('#masomo tr')];
+ students[activeIdx].marks=rows.map(r=>({en:r.querySelector('.en').value,ar:r.querySelector('.ar').value,y1:r.querySelector('.y1').value||0,y2:r.querySelector('.y2').value||0,y3:r.querySelector('.y3').value||0}));
+ students[activeIdx].comment=document.getElementById('maoni').value; students[activeIdx].commentAr=document.getElementById('maoniAr').value;
+ renderStudentList(); updateLive(); alert('✅ Alama zimehifadhiwa kwa '+students[activeIdx].name);
+}
+function updateLive(){
+ let tot=0,max=0; document.querySelectorAll('#masomo tr').forEach(r=>{const y1=+r.querySelector('.y1').value||0,y2=+r.querySelector('.y2').value||0,y3=+r.querySelector('.y3').value||0; tot+=y1+y2+y3; max+=300;});
+ const perc=max?(tot/max*100):0; const c=conductFrom(perc); const fail=perc<getRanges().ps;
+ document.getElementById('liveInfo').innerHTML=`Average: ${perc.toFixed(2)}% | Total: ${tot} / ${max} | Conduct (Auto): <b>${c}</b> ${fail?'⛔ FAIL - Cheti hakitolewi':''}`;
+ document.getElementById('failMsg').style.display=fail?'block':'none';
+}
+function buildOne(s, idx){
+ const mad=document.getElementById('madrasa').value||'YOUR MADRASA NAME', madAr=document.getElementById('madrasaAr').value||'مدرسة النور', mji=document.getElementById('mji').value, mw=document.getElementById('mwaka').value, mkuu=document.getElementById('mkuu').value, mwal=document.getElementById('mwalimu').value;
+ const today=new Date().toLocaleDateString('en-GB');
+ let tot=0,max=0; s.marks.forEach(m=>{tot+=(+m.y1||0)+(+m.y2||0)+(+m.y3||0); max+=300;}); max=max||5700;
+ const perc=max?(tot/max*100):0; const cond=conductFrom(perc);
+ const logo=logoData?`<img src="${logoData}">`:'YOUR<br>LOGO';
+ const seal=sealData?`<div class="seal-box"><img src="${sealData}" style="opacity:0.85"></div>`:`<div class="seal-placeholder">YOUR<br>SEAL<br>الختم</div>`;
+ const photo=pic?`<img src="${pic}" style="width:100%;height:100%;object-fit:cover">`:'PHOTO<br>الصورة';
+ const sig1=sig1Data?`<img src="${sig1Data}">`:'', sig2=sig2Data?`<img src="${sig2Data}">`:'';
+ const head=`<div class="top-row" style="margin-top:8px"><div class="photo-box">${photo}</div><div style="flex:1;text-align:center;padding:0 10px"><div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="tanzania"><div class="en">THE UNITED REPUBLIC OF TANZANIA</div><div class="ar">جمهورية تنزانيا المتحدة</div></div></div><div class="logo-box">${logo}</div></div><div class="school"><h1>${mad}</h1><div class="ar">${madAr}</div><p>${mji}</p></div><div class="gold-line"></div>`;
+ const sign=`<div class="sign-row"><div class="sign"><div class="sig-img">${sig1}</div><div class="line"><div class="ar">شيخ المعهد</div>${mkuu}<br><small>HEAD OF INSTITUTE</small></div></div><div style="text-align:center">${seal}<div style="font-size:11px;margin-top:4px">Reg No.<br><b>${s.reg}</b></div></div><div class="sign"><div class="sig-img">${sig2}</div><div class="line"><div class="ar">مدير الشؤون التعليمية</div>${mwal}<br><small>DIRECTOR OF ACADEMIC AFFAIRS</small></div></div></div>`;
+ const c1=`<div class="paper landscape"><div class="inner"><div style="text-align:center"><span class="badge">LANDSCAPE • MLALO • A4 - 297 x 210mm</span></div>${head}<div class="title"><div class="ar">شهادة التخرج من المرحلة الثانوية</div><div class="en">Graduation Certificate • Secondary Stage (Thanawi)</div></div><div class="cert-box"><div class="ar-text">تشهد إدارة المعهد بأن الطالب: <span class="field">${s.nameAr}</span> المولود في <span class="field">${s.place}</span> بتاريخ <span class="field">${s.dob}</span>م قد أتم بنجاح متطلبات المرحلة الثانوية خلال الأعوام الدراسية <span class="field">${mw}</span>م، وحصل على مجموع قدره <span class="field">${tot}</span> من ${max} بنسبة <span class="field">${perc.toFixed(2)}</span>% بتقدير عام: <span class="field">${cond}</span>.</div><div class="en-text"><i style="font-family:Georgia,serif;font-size:16px;color:#7f1d1d">This is to certify that</i><br><b>${s.name}</b> born in <b>${s.place}</b> on <b>${s.dob}</b>, has successfully completed the three-year Secondary Stage (Thanawi) during <b>${mw}</b>, achieving <b>${tot}</b> out of ${max} (<b>${perc.toFixed(2)}</b>%), grade <b>${cond}</b>.</div></div>${sign}<div class="footer"><span>Cert No.: <b>${s.cert}</b></span><span class="ar">تاريخ الإصدار</span><span>Date: <b>${today}</b></span></div></div></div>`;
+ const rows=s.marks.map((m,i)=>{const t=(+m.y1||0)+(+m.y2||0)+(+m.y3||0); return `<tr><td>${i+1}</td><td>${m.en}</td><td style="direction:rtl">${m.ar}</td><td>${m.y1}</td><td>${m.y2}</td><td>${m.y3}</td><td><b>${t}</b></td><td>${g(t/3)}</td></tr>`;}).join('');
+ const c2=`<div class="paper portrait"><div class="inner"><div style="text-align:center"><span class="badge">PORTRAIT • WIMA • A4 - 210 x 297mm</span></div>${head}<div class="title"><div class="ar">كشف الدرجات</div><div class="en">Academic Transcript • Secondary Stage (Thanawi)</div></div><div class="info-grid"><div><b>Student:</b> ${s.name}</div><div><b>Reg No.:</b> ${s.reg}</div><div><b>DOB:</b> ${s.dob}</div><div><b>Place:</b> ${s.place}</div><div><b>Years:</b> ${mw}</div><div><b>Cert No.:</b> ${s.cert}</div></div><table class="result"><thead><tr><th>No.</th><th>SUBJECT (EN)</th><th>SUBJECT (AR)</th><th>YEAR 1</th><th>YEAR 2</th><th>YEAR 3</th><th>TOTAL</th><th>GRADE</th></tr></thead><tbody>${rows}</tbody></table><div class="summary"><div class="sum"><b>GRAND TOTAL</b><span>${tot} / ${max}</span></div><div class="sum"><b>PERCENTAGE</b><span>${perc.toFixed(2)}%</span></div><div class="sum"><b>OVERALL GRADE</b><span>${cond}</span></div></div>${sign}<div class="footer"><span>Date: <b>${today}</b></span><span class="ar">تاريخ الإصدار</span></div></div></div>`;
+ const c3=`<div class="paper landscape"><div class="inner"><div style="text-align:center"><span class="badge">LANDSCAPE • MLALO • A4 - 297 x 210mm</span></div>${head}<div class="title"><div class="ar">شهادة حسن السلوك والأخلاق</div><div class="en">Certificate of Good Conduct & Morals</div></div><div class="cert-box"><div class="ar-text">تشهد إدارة المعهد بأن الطالب: <span class="field">${s.nameAr}</span> كان حسن السلوك والأخلاق، منضبطا ومحترما طوال فترة دراسته.</div><div class="en-text">We certify that <b>${s.name}</b> demonstrated excellent morals, discipline and respect.</div></div><p style="font-size:15px;margin-top:14px"><b>Conduct:</b> <span style="color:#7f1d1d;font-weight:900">${cond}</span></p><p><b>Comment:</b><br>${s.comment}<br><span style="direction:rtl;display:block;text-align:right;font-size:16px;margin-top:6px">${s.commentAr}</span></p>${sign}<div class="footer"><span>Cert No.: <b>${s.cert}</b></span><span>Date: <b>${today}</b></span></div></div></div>`;
+ return c1+c2+c3;
+}
+function generateAll(){
+ if(!students.length){alert('Ongeza mwanafunzi kwanza');return;}
+ // Hifadhi wa sasa kwanza
+ if(activeIdx>=0) saveMarks();
+ let html='', ok=0, fails=[];
+ students.forEach((s,i)=>{let tot=0,max=0; s.marks.forEach(m=>{tot+=(+m.y1||0)+(+m.y2||0)+(+m.y3||0); max+=300;}); const perc=max?(tot/max*100):0; if(perc<getRanges().ps){fails.push(s.name); return;} ok++; html+=buildOne(s,i);});
+ if(!ok){alert('⛔ Wote wamefail!');return;}
+ document.getElementById('matokeo').style.display='none';
+ document.getElementById('batchArea').innerHTML=html;
+ alert(`✅ Vyeti vya ${ok} vimetengenezwa (${ok*3} kurasa). ${fails.length?'FAIL hawakutengenezewa: '+fails.join(', '):''} Sasa bonyeza PRINT.`);
+ document.getElementById('batchArea').scrollIntoView({behavior:'smooth'});
+}
+function showDefault(){document.getElementById('batchArea').innerHTML=''; document.getElementById('matokeo').style.display='block'; document.getElementById('matokeo').scrollIntoView({behavior:'smooth'});}
+function clearCerts(){document.getElementById('matokeo').style.display='none'; document.getElementById('batchArea').innerHTML=''; alert('🗑️ Vyeti vimefutwa. Bonyeza RUDISHA CHETI CHA DEFAULT kuvirudisha.');}
+// Default subjects - kama V2
+ongeza("Holy Qur'an and Memorization (Tahfiz)","القرآن الكريم والتحفيظ"); ongeza("Prophetic Hadith","الحديث النبوي"); ongeza("Islamic Creed (Aqeedah)","العقيدة الإسلامية"); ongeza("Prophetic Biography (Seerah)","السيرة النبوية"); ongeza("Islamic Jurisprudence (Fiqh)","الفقه الإسلامي"); ongeza("Arabic Grammar (Nahw)","النحو"); ongeza("Arabic Morphology (Sarf)","الصرف"); ongeza("Education and Moral Upbringing (Tarbiyah)","التربية"); ongeza("Islamic History","التاريخ الإسلامي"); ongeza("Law of Inheritance (Ilm al-Fara'id)","علم الفرائض"); ongeza("Reading and Texts (Mutala'a wa Nusus)","المطالعة والنصوص"); ongeza("Prosody (Ilm al-'Arud)","علم العروض"); ongeza("Logic (Ilm al-Mantiq)","علم المنطق");
+document.getElementById('cDate').textContent=new Date().toLocaleDateString('en-GB');
+document.querySelectorAll('.tDate').forEach(e=>e.textContent=new Date().toLocaleDateString('en-GB'));
+document.getElementById('tMasomo').innerHTML=document.querySelectorAll('#masomo tr').length? [...document.querySelectorAll('#masomo tr')].map((r,i)=>`<tr><td>${i+1}</td><td>${r.querySelector('.en').value}</td><td style="direction:rtl">${r.querySelector('.ar').value}</td><td></td><td></td><td></td><td><b>0</b></td><td>F</td></tr>`).join('') : '';
+renderStudentList();
 </script>
 </body>
 </html>
