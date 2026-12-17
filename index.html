@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Madrasa System V10 - FINAL - Tight Header + New Conduct</title>
+<title>Madrasa System V11 - FINAL - Balanced Header + Fit Inside</title>
 <style>
 *{box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
 body{background:#f3e8e0;margin:0;padding:16px}
@@ -22,71 +22,71 @@ th{background:#fef3c7}
 .form-rtl input.ltr, .form-rtl input.num{ direction:ltr; text-align:center }
 .form-rtl th:last-child, .form-rtl td:last-child{ text-align:left }
 .paper{background:#fffdf5;position:relative;margin-bottom:26px;overflow:hidden;box-shadow:0 5px 20px rgba(0,0,0,.18)}
-.paper:before{content:"";position:absolute;inset:0;border:10px solid #7f1d1d;pointer-events:none}
-.paper:after{content:"";position:absolute;inset:14px;border:1.5px solid #c9a227;pointer-events:none}
-/* HEADER TIGHT - HAKUNA SPACE KUBWA TENA */
-.inner{padding:10px 32px 16px;position:relative;z-index:1}
-.paper.landscape .inner{padding:10px 36px 14px}
-.paper.portrait .inner{padding:8px 28px 10px}
-.paper.portrait .bismillah{font-size:18px}
-.paper.portrait .school h1{font-size:18px}
+.paper:before{content:"";position:absolute;inset:0;border:10px solid #7f1d1d;pointer-events:none;z-index:2}
+.paper:after{content:"";position:absolute;inset:14px;border:1.5px solid #c9a227;pointer-events:none;z-index:2}
+/* BALANCED - sio kubana mno, sio kuacha pengo kubwa */
+.inner{padding:16px 38px 16px;position:relative;z-index:1;overflow:hidden;overflow-wrap:break-word}
+.paper.landscape .inner{padding:16px 38px 14px}
+.paper.portrait .inner{padding:14px 32px 10px}
+.paper.portrait .bismillah{font-size:19px}
+.paper.portrait .school h1{font-size:16px}
 .paper.portrait .school .ar{font-size:17px}
 .paper.portrait .title .ar{font-size:21px}
 .paper.portrait table.result th, .paper.portrait table.result td{padding:3px 5px;font-size:11px}
-.paper.portrait .info-grid{margin-top:6px;font-size:11.5px;gap:4px 16px}
+.paper.portrait .info-grid{margin-top:8px;font-size:11.5px;gap:4px 16px}
 .paper.portrait .summary{margin-top:8px}
 .paper.portrait .sum{padding:6px}
 .paper.portrait .sum span{font-size:14px}
 .paper.portrait .sign-row{margin-top:10px;padding-top:8px}
-.paper.portrait .gold-line{margin:6px 0}
-.top-row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.photo-box{width:95px;height:115px;border:2px solid #c9a227;background:#fff;text-align:center;font-size:10px;color:#7f1d1d;padding-top:42px;flex-shrink:0;overflow:hidden}
-.photo-box img{width:100%;height:100%;object-fit:cover;display:block;margin-top:-42px}
-.logo-box{width:85px;height:85px;border:2px solid #c9a227;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;font-size:10px;color:#166534;font-weight:800;background:#fff;flex-shrink:0;overflow:hidden}
+.paper.portrait .gold-line{margin:8px 0}
+.top-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.top-row .center{flex:1;min-width:0;overflow:hidden}
+.photo-box{width:92px;height:112px;border:2px solid #c9a227;background:#fff;text-align:center;font-size:10px;color:#7f1d1d;padding-top:40px;flex-shrink:0;overflow:hidden}
+.photo-box img{width:100%;height:100%;object-fit:cover;display:block;margin-top:-40px}
+.logo-box{width:82px;height:82px;border:2px solid #c9a227;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;font-size:10px;color:#166534;font-weight:800;background:#fff;flex-shrink:0;overflow:hidden}
 .logo-box img{width:100%;height:100%;object-fit:cover}
-.seal-box{width:118px;height:118px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff;overflow:hidden}
+.seal-box{width:112px;height:112px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff;overflow:hidden}
 .seal-box img{width:100%;height:100%;object-fit:cover}
-.seal-placeholder{width:118px;height:118px;border:2.5px solid #166534;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;color:#166534;font-size:11px;font-weight:800}
-.bismillah{text-align:center;font-size:21px;color:#a16207;font-weight:700;direction:rtl;line-height:1.1}
-.tanzania{text-align:center;margin-top:1px}
-.tanzania .en{font-size:11px;letter-spacing:2.5px;color:#111;font-weight:800;line-height:1.1}
-.tanzania .ar{font-size:17px;color:#111;direction:rtl;font-weight:700;line-height:1.1}
-/* JINA LA MADRASA SASA LIKO NDANI YA TOP-ROW - HAKUNA GAP */
-.school{text-align:center;margin-top:2px}
-.school h1{margin:0;color:#111;font-size:19px;text-transform:uppercase;font-weight:800;letter-spacing:.3px;line-height:1.15}
-.school .ar{font-size:20px;color:#166534;direction:rtl;font-weight:700;line-height:1.2}
-.gold-line{height:2px;background:linear-gradient(90deg,transparent,#c9a227,transparent);margin:7px 0}
-.title{text-align:center}
-.title .ar{font-size:26px;color:#7f1d1d;direction:rtl;font-weight:800}
-.title .en{font-size:12px;letter-spacing:2.5px;color:#a16207;font-weight:800;text-transform:uppercase;margin-top:4px}
-.cert-box{border:1.5px solid #c9a227;padding:18px 20px;margin-top:12px;background:#fffef8}
-.cert-box .ar-text{font-size:16px;direction:rtl;text-align:right;line-height:2.1}
-.cert-box .en-text{font-size:13.5px;line-height:1.7;text-align:center;margin-top:10px}
-.field{color:#7f1d1d;font-weight:900;border-bottom:1.5px dotted #7f1d1d;padding:0 6px}
-.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;margin-top:14px;font-size:13px}
-table.result{direction:rtl}
+.seal-placeholder{width:112px;height:112px;border:2.5px solid #166534;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;color:#166534;font-size:11px;font-weight:800}
+.bismillah{text-align:center;font-size:22px;color:#a16207;font-weight:700;direction:rtl;line-height:1.35;margin-bottom:5px}
+.tanzania{text-align:center;margin-top:0;margin-bottom:6px}
+.tanzania .en{font-size:11px;letter-spacing:2px;color:#111;font-weight:800;line-height:1.35}
+.tanzania .ar{font-size:18px;color:#111;direction:rtl;font-weight:700;line-height:1.35}
+.school{text-align:center;margin-top:0;overflow-wrap:break-word}
+.school h1{margin:0;color:#111;font-size:17px;text-transform:uppercase;font-weight:800;letter-spacing:0;line-height:1.35;overflow-wrap:break-word;word-break:break-word}
+.school .ar{font-size:20px;color:#166534;direction:rtl;font-weight:700;line-height:1.35}
+.gold-line{height:2px;background:linear-gradient(90deg,transparent,#c9a227,transparent);margin:11px 0}
+.title{text-align:center;margin-top:2px}
+.title .ar{font-size:25px;color:#7f1d1d;direction:rtl;font-weight:800;line-height:1.35}
+.title .en{font-size:12px;letter-spacing:2px;color:#a16207;font-weight:800;text-transform:uppercase;margin-top:5px;line-height:1.4}
+.cert-box{border:1.5px solid #c9a227;padding:16px 18px;margin-top:12px;background:#fffef8;overflow:hidden}
+.cert-box .ar-text{font-size:15.5px;direction:rtl;text-align:right;line-height:2;overflow-wrap:break-word}
+.cert-box .en-text{font-size:13px;line-height:1.7;text-align:center;margin-top:10px;overflow-wrap:break-word}
+.field{color:#7f1d1d;font-weight:900;border-bottom:1.5px dotted #7f1d1d;padding:0 6px;overflow-wrap:break-word}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;margin-top:12px;font-size:13px}
+table.result{direction:rtl;table-layout:auto}
 table.result th{background:#7f1d1d;color:#fff;font-size:12px}
-table.result td{text-align:center}
+table.result td{text-align:center;overflow-wrap:break-word}
 table.result td:nth-child(2){text-align:right;font-size:14px}
 .summary{display:flex;gap:10px;margin-top:12px}
-.sum{flex:1;background:#fef3c7;border:1px solid #c9a227;border-radius:8px;padding:9px;text-align:center}
+.sum{flex:1;background:#fef3c7;border:1px solid #c9a227;border-radius:8px;padding:9px;text-align:center;min-width:0;overflow:hidden}
 .sum b{display:block;font-size:10px;color:#78716c}
-.sum span{font-size:17px;font-weight:900;color:#7f1d1d}
-.sign-row{display:flex;justify-content:space-between;align-items:flex-end;margin-top:28px;gap:12px}
-.sign{text-align:center;font-size:13px;width:240px}
-.sign .sig-img{height:55px;display:flex;align-items:flex-end;justify-content:center;margin-bottom:2px}
-.sign .sig-img img{max-height:55px;max-width:180px;object-fit:contain}
+.sum span{font-size:17px;font-weight:900;color:#7f1d1d;overflow-wrap:break-word}
+.sign-row{display:flex;justify-content:space-between;align-items:flex-end;margin-top:24px;gap:12px}
+.sign{text-align:center;font-size:13px;width:240px;min-width:0;overflow:hidden}
+.sign .sig-img{height:52px;display:flex;align-items:flex-end;justify-content:center;margin-bottom:2px}
+.sign .sig-img img{max-height:52px;max-width:170px;object-fit:contain}
 .sign .line{border-top:1.5px solid #292524;padding-top:6px}
 .sign .ar{font-size:14px;direction:rtl;color:#7f1d1d}
-.footer{display:flex;justify-content:space-between;font-size:11px;color:#78716c;margin-top:16px;border-top:1px dashed #d6d3d1;padding-top:8px}
+.footer{display:flex;justify-content:space-between;font-size:11px;color:#78716c;margin-top:14px;border-top:1px dashed #d6d3d1;padding-top:8px}
 .footer .ar{direction:rtl}
 .badge{display:inline-block;background:#fef3c7;border:1px solid #c9a227;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:800;color:#7f1d1d}
 .badge.fail{background:#fee2e2;border-color:#dc2626;color:#991b1b}
 .badge.pass{background:#dcfce7;border-color:#166534;color:#166534}
 .student-card{background:#fffdf5;border:2px solid #c9a227;border-radius:12px;padding:12px;margin-bottom:12px}
 .xbtn{background:#dc2626!important;padding:6px 10px!important;margin:0!important}
-.conduct-new{font-size:17px;line-height:2.2;direction:rtl;text-align:right}
-.conduct-new-en{font-size:14.5px;line-height:1.9;text-align:center;direction:ltr;margin-top:14px}
+.conduct-new{font-size:16.5px;line-height:2.1;direction:rtl;text-align:right;overflow-wrap:break-word}
+.conduct-new-en{font-size:14px;line-height:1.85;text-align:center;direction:ltr;margin-top:14px;overflow-wrap:break-word}
 @media print{
 .no-print{display:none!important}
 body{background:#fff;padding:0;margin:0}
@@ -103,8 +103,8 @@ body{background:#fff;padding:0;margin:0}
 </head>
 <body>
 <div class="wrap">
-<h1 class="no-print" style="text-align:center;color:#7f1d1d">🎓 MADRASA SYSTEM V10 - FINAL - MU'UMIN</h1>
-<p class="no-print" style="text-align:center;font-size:13px">✅ Header imeshikana - hakuna space kubwa • ✅ Cheti cha Nidhamu MPYA • ✅ Hakuna 5700 • ✅ Mwaka wa Kumaliza tu</p>
+<h1 class="no-print" style="text-align:center;color:#7f1d1d">🎓 MADRASA SYSTEM V11 - FINAL - MU'UMIN</h1>
+<p class="no-print" style="text-align:center;font-size:13px">✅ Titles zina nafasi ya mvuto • ✅ Kila kitu kiko ndani ya mipaka • ✅ Hakuna 5700 • ✅ Cheti cha Nidhamu MPYA</p>
 
 <div class="card no-print form-rtl">
 <h3>1. Madrasa Yako</h3>
@@ -150,7 +150,7 @@ body{background:#fff;padding:0;margin:0}
 
 <div id="matokeo">
 <div class="paper landscape"><div class="inner">
-<div class="top-row"><div class="photo-box" id="ph1">PHOTO<br>الصورة</div><div style="flex:1;text-align:center;padding:0 10px"><div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="tanzania"><div class="ar">جمهورية تنزانيا المتحدة</div><div class="en">UNITED REPUBLIC OF TANZANIA</div></div><div class="school"><div class="ar" id="cMadrasaAr">معهد المؤمن الإسلامي للتربية والعلوم الثانوية كيجوما</div><h1 id="cMadrasa">MU'UMIN ISLAMIC INSTITUTE AND SECONDARY EDUCATION CENTER, KIGOMA</h1></div></div><div class="logo-box" id="logo1">YOUR<br>LOGO</div></div>
+<div class="top-row"><div class="photo-box" id="ph1">PHOTO<br>الصورة</div><div class="center"><div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="tanzania"><div class="ar">جمهورية تنزانيا المتحدة</div><div class="en">UNITED REPUBLIC OF TANZANIA</div></div><div class="school"><div class="ar" id="cMadrasaAr">معهد المؤمن الإسلامي للتربية والعلوم الثانوية كيجوما</div><h1 id="cMadrasa">MU'UMIN ISLAMIC INSTITUTE AND SECONDARY EDUCATION CENTER, KIGOMA</h1></div></div><div class="logo-box" id="logo1">YOUR<br>LOGO</div></div>
 <div class="gold-line"></div>
 <div class="title"><div class="ar">شهادة التخرج من المرحلة الثانوية</div><div class="en">Graduation Certificate • Secondary Stage (Thanawi)</div></div>
 <div class="cert-box"><div class="ar-text">تشهد إدارة المعهد بأن الطالب: <span class="field" id="aJina">........................</span> المولود في <span class="field" id="aKuzaliwa">........................</span> بتاريخ <span class="field" id="aDob">........................</span>م قد أتم بنجاح متطلبات المرحلة الثانوية في عام <span class="field" id="aMiaka">2026</span>م الموافق <span class="field" id="aHijri">1447</span>هـ، وحصل على مجموع قدره <span class="field" id="aTotal">........................</span> بنسبة <span class="field" id="aPerc">........................</span>% بتقدير عام: <span class="field" id="aGrade">........................</span>.</div>
@@ -160,7 +160,7 @@ body{background:#fff;padding:0;margin:0}
 </div></div>
 
 <div class="paper portrait"><div class="inner">
-<div class="top-row"><div class="photo-box" id="ph2">PHOTO</div><div style="flex:1;text-align:center;padding:0 10px"><div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="tanzania"><div class="ar">جمهورية تنزانيا المتحدة</div><div class="en">UNITED REPUBLIC OF TANZANIA</div></div><div class="school"><div class="ar tMadAr">معهد المؤمن الإسلامي للتربية والعلوم الثانوية كيجوما</div><h1 class="tMad">MU'UMIN ISLAMIC INSTITUTE AND SECONDARY EDUCATION CENTER, KIGOMA</h1></div></div><div class="logo-box" id="logo2">YOUR LOGO</div></div>
+<div class="top-row"><div class="photo-box" id="ph2">PHOTO</div><div class="center"><div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="tanzania"><div class="ar">جمهورية تنزانيا المتحدة</div><div class="en">UNITED REPUBLIC OF TANZANIA</div></div><div class="school"><div class="ar tMadAr">معهد المؤمن الإسلامي للتربية والعلوم الثانوية كيجوما</div><h1 class="tMad">MU'UMIN ISLAMIC INSTITUTE AND SECONDARY EDUCATION CENTER, KIGOMA</h1></div></div><div class="logo-box" id="logo2">YOUR LOGO</div></div>
 <div class="gold-line"></div>
 <div class="title"><div class="ar">كشف الدرجات</div><div class="en">Academic Transcript • Secondary Stage (Thanawi)</div></div>
 <div class="info-grid"><div><b>Student:</b> <span class="tJina">........................</span></div><div><b>Reg No.:</b> <span class="tReg">REG-2024-001</span></div><div><b>DOB:</b> <span class="tDob">........................</span></div><div><b>Place:</b> <span class="tKuzaliwa">........................</span></div><div><b>Completion Year:</b> <span class="tMiaka">2026</span> / <span class="tHijri">1447</span>H</div><div><b>Cert No.:</b> <span class="tCert">CERT-2026-001</span></div></div>
@@ -170,9 +170,8 @@ body{background:#fff;padding:0;margin:0}
 <div class="footer"><span>Cert No.: <b class="tCert">CERT-2026-001</b></span><span class="ar">معهد المؤمن الإسلامي</span></div>
 </div></div>
 
-<!-- 3. CONDUCT - MPYA KABISA - MANENO YAKO -->
 <div class="paper landscape"><div class="inner">
-<div class="top-row"><div class="photo-box" id="ph3">PHOTO</div><div style="flex:1;text-align:center;padding:0 10px"><div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="tanzania"><div class="ar">جمهورية تنزانيا المتحدة</div><div class="en">UNITED REPUBLIC OF TANZANIA</div></div><div class="school"><div class="ar tMadAr">معهد المؤمن الإسلامي للتربية والعلوم الثانوية كيجوما</div><h1 class="tMad">MU'UMIN ISLAMIC INSTITUTE AND SECONDARY EDUCATION CENTER, KIGOMA</h1></div></div><div class="logo-box" id="logo3">YOUR LOGO</div></div>
+<div class="top-row"><div class="photo-box" id="ph3">PHOTO</div><div class="center"><div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="tanzania"><div class="ar">جمهورية تنزانيا المتحدة</div><div class="en">UNITED REPUBLIC OF TANZANIA</div></div><div class="school"><div class="ar tMadAr">معهد المؤمن الإسلامي للتربية والعلوم الثانوية كيجوما</div><h1 class="tMad">MU'UMIN ISLAMIC INSTITUTE AND SECONDARY EDUCATION CENTER, KIGOMA</h1></div></div><div class="logo-box" id="logo3">YOUR LOGO</div></div>
 <div class="gold-line"></div>
 <div class="title"><div class="ar">شهادة حسن السلوك والأخلاق</div><div class="en">Certificate of Good Conduct & Morals</div></div>
 <div class="cert-box">
@@ -271,7 +270,7 @@ function buildOne(s){
  const seal=sealData?`<div class="seal-box"><img src="${sealData}" style="opacity:0.85"></div>`:`<div class="seal-placeholder">YOUR<br>SEAL<br>الختم</div>`;
  const photo=pic?`<img src="${pic}" style="width:100%;height:100%;object-fit:cover">`:'PHOTO<br>الصورة';
  const sig1=sig1Data?`<img src="${sig1Data}">`:'', sig2=sig2Data?`<img src="${sig2Data}">`:'';
- const head=`<div class="top-row"><div class="photo-box">${photo}</div><div style="flex:1;text-align:center;padding:0 10px"><div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="tanzania"><div class="ar">جمهورية تنزانيا المتحدة</div><div class="en">UNITED REPUBLIC OF TANZANIA</div></div><div class="school"><div class="ar">${madAr}</div><h1>${mad}</h1></div></div><div class="logo-box">${logo}</div></div><div class="gold-line"></div>`;
+ const head=`<div class="top-row"><div class="photo-box">${photo}</div><div class="center"><div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="tanzania"><div class="ar">جمهورية تنزانيا المتحدة</div><div class="en">UNITED REPUBLIC OF TANZANIA</div></div><div class="school"><div class="ar">${madAr}</div><h1>${mad}</h1></div></div><div class="logo-box">${logo}</div></div><div class="gold-line"></div>`;
  const sign=`<div class="sign-row"><div class="sign"><div class="sig-img">${sig1}</div><div class="line"><div class="ar">شيخ المعهد</div>${mkuu}<br><small>HEAD OF INSTITUTE</small></div></div><div style="text-align:center">${seal}<div style="font-size:11px;margin-top:4px">Reg No.<br><b>${s.reg}</b></div></div><div class="sign"><div class="sig-img">${sig2}</div><div class="line"><div class="ar">مدير الشؤون التعليمية</div>${mwal}<br><small>DIRECTOR OF ACADEMIC AFFAIRS</small></div></div></div>`;
  const c1=`<div class="paper landscape"><div class="inner">${head}<div class="title"><div class="ar">شهادة التخرج من المرحلة الثانوية</div><div class="en">Graduation Certificate • Secondary Stage (Thanawi)</div></div><div class="cert-box"><div class="ar-text">تشهد إدارة المعهد بأن الطالب: <span class="field">${s.nameAr}</span> المولود في <span class="field">${s.place}</span> بتاريخ <span class="field">${s.dob}</span>م قد أتم بنجاح متطلبات المرحلة الثانوية في عام <span class="field">${mw}</span>م الموافق <span class="field">${hj}</span>هـ، وحصل على مجموع قدره <span class="field">${tot}</span> بنسبة <span class="field">${perc.toFixed(2)}</span>% بتقدير عام: <span class="field">${cond}</span>.</div><div class="en-text"><i style="font-family:Georgia,serif;font-size:16px;color:#7f1d1d">This is to certify that</i><br><b>${s.name}</b> born in <b>${s.place}</b> on <b>${s.dob}</b>, has successfully completed the three-year Secondary Stage (Thanawi) in the year <b>${mw}</b> (<b>${hj}</b> Hijri), achieving <b>${tot}</b> (<b>${perc.toFixed(2)}</b>%), grade <b>${cond}</b>.</div></div>${sign}<div class="footer"><span>Cert No.: <b>${s.cert}</b></span><span class="ar">معهد المؤمن الإسلامي</span></div></div></div>`;
  const rows=s.marks.map((m,i)=>{const t=(+m.y1||0)+(+m.y2||0)+(+m.y3||0); return `<tr><td>${i+1}</td><td>${m.ar}</td><td style="text-align:left">${m.en}</td><td>${m.y1}</td><td>${m.y2}</td><td>${m.y3}</td><td><b>${t}</b></td><td>${g(t/3)}</td></tr>`;}).join('');
